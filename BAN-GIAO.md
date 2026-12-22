@@ -44,8 +44,15 @@ $env:PYTHONUTF8 = '1'
 - Tra theo tên hàm hoặc tệp bằng `./Graphify.cmd def TEN_HAM`, `outline TEN_TEP` hoặc `callees TEN_HAM`. `outline` cho biết tệp có các hàm nào. Khi đồ thị đủ bằng chứng cho một ý, dùng kết quả đó. Nếu còn thiếu một điều kiện hoặc giá trị cụ thể, mở đoạn đầu tối đa 20 dòng và làm theo [AGENTS.md](AGENTS.md) trước khi đọc thêm.
 - Trên máy mới, sau khi có `.venv`, chạy `./.venv/Scripts/python.exe -m pip install "graphifyy[watch]==0.9.131"`, tạo đồ thị bằng `./Graphify.cmd` và đăng ký watcher bằng `./scripts/enable_graphify_watch.ps1`. Các thành phần tích hợp này phải có trong bản mã đang dùng.
 
+## Chuyển sang máy Windows khác
+
+Clone nhánh `main` từ [maihoangdanh/analytics-videos](https://github.com/maihoangdanh/analytics-videos), chạy `SETUP.cmd`, rồi thử video mẫu theo [README.md](README.md). Mã nguồn, tài liệu và cấu hình Graphify đi theo Git. Tạo lại `.venv`, đồ thị và tác vụ Windows trên máy mới. Đăng nhập GitHub bằng tài khoản có quyền ghi nếu muốn tiếp tục đẩy thay đổi.
+
+Để nối một báo cáo đang làm, chuyển riêng video nguồn và nguyên thư mục kết quả tương ứng trong `out/gon/`, bao gồm các JSON đã làm. Giữ video ở `Videos/` hoặc `downloads/` nếu đang tra theo ID. Với link đã tải qua yt-dlp, chuyển cả mục bộ nhớ đệm tương ứng trong `out/downloads/` nếu muốn dùng lại. Chạy lại cùng đầu vào, tùy chọn ASR và danh sách link, hoặc dùng đường dẫn mới nếu đầu vào là tệp đã di chuyển. Kiểm tra CLI trỏ đúng thư mục kết quả trước khi ghi tiếp. Gói dữ liệu do `dong_goi.py --data` tạo chỉ lấy báo cáo có tổng hợp, nên cần sao chép thủ công báo cáo còn dang dở.
+
 ## Tác vụ đã hoàn thành gần đây
 
+- **22/12/2026 — Kiểm tra chuyển máy.** Đã xác nhận nhánh `main` trên GitHub chứa bộ cài, video mẫu, cấu hình và lệnh thiết lập Graphify. Đã đối chiếu các thư mục bị Git bỏ qua và bổ sung cách mang theo báo cáo dang dở. Chưa chạy cài đặt trên một máy Windows khác.
 - **22/12/2026 — Quy ước bàn giao sau mỗi tác vụ.** Đã ghi trong [AGENTS.md](AGENTS.md) việc cập nhật tài liệu này, commit thay đổi liên quan và đẩy lên `main` của `maihoangdanh/analytics-videos`. Các phiên sau ghi kết quả kiểm tra và việc còn lại ngay tại đây.
 - **22/12/2026 — Hướng dẫn khởi động trên GitHub.** README có hướng dẫn cài Windows, chạy video mẫu, tra Graphify và đường dẫn tới tài liệu bàn giao. Đã kiểm tra các đường dẫn cục bộ, cờ CLI và lệnh tra Graphify, rồi xác nhận commit `e507e18` trên `main`.
 
