@@ -32,6 +32,47 @@ Left: a TikTok ad shot on a phone. Right: an AI remake with another product. rea
 
 </div>
 
+## Khởi động nhanh trên Windows
+
+Bản Windows của repo này nhận tệp video, ID TikTok hoặc danh sách link và tạo báo cáo theo cảnh bằng tiếng Việt. Nếu bạn là AI tiếp nhận dự án, bắt đầu từ [BAN-GIAO.md](BAN-GIAO.md) để nắm kiến trúc và tiến độ, rồi đọc [AGENTS.md](AGENTS.md) để biết quy tắc làm việc. Đọc [ANALYSIS-STANDARD.md](ANALYSIS-STANDARD.md) trước khi phân tích video.
+
+### Cài đặt và chạy thử
+
+Mở PowerShell và chạy các lệnh sau. Nếu đã tải và giải nén mã nguồn, mở PowerShell tại thư mục chứa `SETUP.cmd` rồi bắt đầu từ lệnh cài đặt.
+
+```powershell
+git clone https://github.com/maihoangdanh/analytics-videos.git
+Set-Location analytics-videos
+.\SETUP.cmd
+```
+
+`SETUP.cmd` kiểm tra Python 3.11 x64, FFmpeg và FFprobe, rồi tạo môi trường `.venv` riêng. Khi thấy `OK - Da san sang`, chạy video mẫu đi kèm:
+
+```powershell
+$env:PYTHONUTF8 = '1'
+.\.venv\Scripts\python.exe .\phan_tich_gon.py --open '.\docs\cases\videos\v12_oiioii_juicer_remake.mp4'
+```
+
+- **Video có sẵn:** kéo tệp vào `Phan-tich-gon.cmd` hoặc thay đường dẫn mẫu trong lệnh trên.
+- **ID TikTok:** truyền ID số vào `phan_tich_gon.py` để tìm video đã có trên máy.
+- **Một hoặc nhiều link:** mở `Phan-tich-link.cmd` để dán link, hoặc chạy `phan_tich_gon.py --links` với từng URL trong dấu nháy hay một tệp `.txt` UTF-8 chứa mỗi dòng một link.
+
+CLI in thư mục kết quả dưới `out/gon/`. Khi thấy **Chờ JSON**, AI đọc đúng tệp yêu cầu `.txt`, lưu câu trả lời JSON cùng tên gốc rồi chạy lại cùng lệnh để tiếp tục. Báo cáo riêng là `Bao-cao-tieng-Viet.html`. Khi có nhiều nguồn, xem thêm `Tong-hop-*.html`. Xem [HUONG-DAN.md](HUONG-DAN.md) để biết các chế độ chạy và cách xử lý lỗi cài đặt.
+
+### Tra mã nguồn bằng Graphify
+
+Sau khi cài Windows, chạy từ gốc repo:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install 'graphifyy[watch]==0.9.131'
+.\Graphify.cmd
+.\Graphify.cmd def local_tiktok
+.\Graphify.cmd outline gon_links.py
+.\Graphify.cmd callees local_tiktok
+```
+
+Graphify tạo đồ thị mã cục bộ trong `graphify-out/`. Khi tìm hàm hay lần theo luồng gọi, AI tra đồ thị trước và chỉ mở đoạn mã cần xác minh nếu thiếu thông tin. Để đồ thị tự cập nhật khi lưu mã, chạy `.\scripts\enable_graphify_watch.ps1` một lần trong PowerShell. Tác vụ Windows `Rea-Video Graphify` sẽ chạy khi đăng nhập. Nhật ký nằm ở `.cache/graphify-watch.log`.
+
 ## Quick start
 
 rea-video is built for AI agents. In Claude Code, Codex or any agent that can run commands, say:
