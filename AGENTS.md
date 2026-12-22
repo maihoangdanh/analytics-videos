@@ -2,6 +2,12 @@
 
 Đọc `ANALYSIS-STANDARD.md` trước khi phân tích. Đây là quy trình mặc định cho mọi trợ lý trong thư mục này. Trả lời bằng tiếng Việt, dùng đường dẫn tương đối từ gốc dự án và không dựa vào lịch sử chat hay đường dẫn của máy cũ. Trên máy mới, kiểm tra `.venv/Scripts/python.exe`, FFmpeg, FFprobe và dùng `SETUP.cmd` nếu thiếu. Không cần cài bằng Bash khi đã thiết lập trên Windows.
 
+## Kết thúc tác vụ và bàn giao
+
+- Khi hoàn thành mỗi tác vụ trong dự án, cập nhật `BAN-GIAO.md` trước khi trả lời. Ghi ngày, việc đã làm, kết quả kiểm tra và phần còn lại nếu có. Cập nhật luôn phần trạng thái nếu công việc làm thay đổi hướng dẫn hoặc tiến độ đã ghi.
+- Commit các thay đổi thuộc tác vụ cùng `BAN-GIAO.md`, rồi đẩy lên `main` của `https://github.com/maihoangdanh/analytics-videos`. Kiểm tra URL đích vì tên remote có thể khác giữa các máy. Giữ các thay đổi ngoài phạm vi tác vụ, tệp bí mật và dữ liệu video riêng ở ngoài commit.
+- Kiểm tra commit trên nhánh đích trước khi báo hoàn tất. Nếu push gặp lỗi hoặc nhánh đích có thay đổi xung đột, giữ commit cục bộ, báo rõ trạng thái và tránh ghi đè lịch sử. Làm theo chỉ định mới nhất của người dùng nếu họ yêu cầu giữ cục bộ hoặc dùng nhánh khác.
+
 ## Tra mã nguồn bằng Graphify
 
 Với câu hỏi về cấu trúc, hàm hoặc luồng gọi, tra Graphify trước khi đọc mã. Từ gốc dự án, dùng `.\Graphify.cmd def TEN_HAM`, `.\Graphify.cmd outline TEN_TEP` hoặc `.\Graphify.cmd query "TEN_HAM TEN_MODULE"`. Ưu tiên tên hàm và module có trong mã. Chỉ mở `graphify-out/GRAPH_REPORT.md` khi cần tổng quan kiến trúc.

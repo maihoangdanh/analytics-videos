@@ -44,6 +44,11 @@ $env:PYTHONUTF8 = '1'
 - Tra theo tên hàm hoặc tệp bằng `./Graphify.cmd def TEN_HAM`, `outline TEN_TEP` hoặc `callees TEN_HAM`. `outline` cho biết tệp có các hàm nào. Khi đồ thị đủ bằng chứng cho một ý, dùng kết quả đó. Nếu còn thiếu một điều kiện hoặc giá trị cụ thể, mở đoạn đầu tối đa 20 dòng và làm theo [AGENTS.md](AGENTS.md) trước khi đọc thêm.
 - Trên máy mới, sau khi có `.venv`, chạy `./.venv/Scripts/python.exe -m pip install "graphifyy[watch]==0.9.131"`, tạo đồ thị bằng `./Graphify.cmd` và đăng ký watcher bằng `./scripts/enable_graphify_watch.ps1`. Các thành phần tích hợp này phải có trong bản mã đang dùng.
 
+## Tác vụ đã hoàn thành gần đây
+
+- **22/12/2026 — Quy ước bàn giao sau mỗi tác vụ.** Đã ghi trong [AGENTS.md](AGENTS.md) việc cập nhật tài liệu này, commit thay đổi liên quan và đẩy lên `main` của `maihoangdanh/analytics-videos`. Các phiên sau ghi kết quả kiểm tra và việc còn lại ngay tại đây.
+- **22/12/2026 — Hướng dẫn khởi động trên GitHub.** README có hướng dẫn cài Windows, chạy video mẫu, tra Graphify và đường dẫn tới tài liệu bàn giao. Đã kiểm tra các đường dẫn cục bộ, cờ CLI và lệnh tra Graphify, rồi xác nhận commit `e507e18` trên `main`.
+
 ## Tình trạng bàn giao
 
 - Mốc repo gốc trước phần tích hợp Windows và Graphify là commit `f306951`. Khi tiếp nhận, chạy `git status --short --branch` và `git log -5 --oneline` để biết bản mã hiện tại. Video người dùng, báo cáo, đồ thị sinh tự động và môi trường cục bộ nằm ngoài Git.
