@@ -1,0 +1,63 @@
+# Bàn giao Rea-Video trên Windows
+
+Cập nhật ngày 22/12/2026. Tài liệu này mô tả bản làm việc tại thời điểm bàn giao. Dùng các đường dẫn tính từ gốc dự án.
+
+## Đọc trước khi tiếp tục
+
+1. Đọc [AGENTS.md](AGENTS.md) để biết quy tắc tra mã và thao tác trong dự án. Nếu làm việc với video, đọc [ANALYSIS-STANDARD.md](ANALYSIS-STANDARD.md) trước khi phân tích.
+2. Chạy `git status --short --branch` để biết mã nào đang có ở máy. Khi cần tìm hàm hoặc luồng gọi, tra Graphify theo quy tắc bên dưới.
+3. Chọn đúng điểm vào. Yêu cầu phân tích tiếng Việt mặc định đi qua `phan_tich_gon.py`. Chế độ phân tích đầy đủ của repo dùng `phan_tich.py` hoặc CLI `rea-video` và có định dạng đầu ra riêng.
+
+## Dự án làm gì
+
+Rea-Video phân tích video theo cảnh để người dựng có thể xem lại hình, tiếng, nhịp cắt, chữ, cách sản xuất và gợi ý dựng lại. Bản Windows có quy trình gọn bằng tiếng Việt nhận tệp, ID TikTok hoặc danh sách link. Python chuẩn bị dữ liệu và dựng HTML. AI có thể hoàn thành nhận xét theo từng nhóm JSON để tiến độ được lưu giữa các phiên. Repo gốc còn có CLI phân tích đầy đủ, xuất dữ liệu và lập kế hoạch dựng lại.
+
+| Phần | Điểm vào và tệp chính |
+|---|---|
+| Chuẩn bị Windows | `SETUP.cmd`, `setup_windows.py`, `requirements-win311.txt`. Tạo môi trường Python 3.11 x64 riêng và kiểm tra FFmpeg, FFprobe. |
+| Phân tích gọn | `Phan-tich-gon.cmd`, `phan_tich_gon.py`. `main()` nhận tham số, `process()` xử lý từng nguồn, `run()` chuẩn bị hoặc tiếp tục một video và `render()` tạo báo cáo. |
+| Nguồn và tải | `Phan-tich-link.cmd` vào chế độ `--links`. `gon_links.py` đọc nguồn, tìm tệp cục bộ, quản lý bộ nhớ đệm URL, tải qua yt-dlp và dựng bảng tổng hợp. `Tai-video.cmd` và `tai_video.py` dùng để tải hoặc lưu video. |
+| Tải TikTok qua TikWM | `Phan-tich-link-Tiktok.cmd` gọi `tiktok_tikwm_downloader.py`, mở rộng link rút gọn, lấy URL phát và lưu vào `downloads/video_ID.mp4`. Đây là điểm vào riêng. |
+| Kiểm tra và báo cáo | `kiem_tra_media.py` kiểm tra hình, tiếng và khả năng giải mã. `gon_media.py` lo timeline, ảnh và tiếng. `gon_ai.py` lo các nhóm yêu cầu và câu trả lời JSON. `mau_vi.html` là mẫu HTML. |
+| Chế độ đầy đủ | `Phan-tich.cmd`, `phan_tich.py`, `rea_video/cli.py`. Xem `skills/rea-video/SKILL.md`, `docs/cli.md` và `docs/en/workflow.md`. Mô tả khả năng nằm ở `rea_video/capabilities/`, tích hợp dựng lại ở `rea_video/integrations/`. |
+| Đóng gói và vận hành | `dong_goi.py` tạo gói Windows và gói dữ liệu riêng. [HUONG-DAN.md](HUONG-DAN.md) mô tả cách cài, chạy và chuyển máy. |
+
+## Chạy và tiếp tục một báo cáo
+
+Chạy trong PowerShell tại gốc dự án. Máy bàn giao có Python 3.11.9 trong `.venv`, FFmpeg và FFprobe trong PATH. Trên máy mới, dùng `SETUP.cmd` nếu thiếu các thành phần này.
+
+```powershell
+$env:PYTHONUTF8 = '1'
+.\.venv\Scripts\python.exe .\phan_tich_gon.py '.\docs\cases\videos\v12_oiioii_juicer_remake.mp4'
+.\.venv\Scripts\python.exe .\phan_tich_gon.py ID_TIKTOK
+.\.venv\Scripts\python.exe .\phan_tich_gon.py --links 'URL_VIDEO'
+```
+
+- Thay `ID_TIKTOK` hoặc `URL_VIDEO` bằng đầu vào thực tế. Có thể truyền nhiều URL hoặc một tệp `.txt` UTF-8, mỗi dòng một URL. ID số tra tệp cục bộ. Link TikTok đầy đủ ưu tiên `video_ID.mp4`, rồi `tác_giả_ID.mp4` hoặc `ID.mp4`. Nếu phù hợp, luồng link dùng lại dữ liệu tải ở `out/downloads/` trước khi tải mới.
+- Khi CLI báo chờ JSON, mở đúng yêu cầu `.txt` trong thư mục kết quả. Xem các bảng ảnh được chỉ định, đối chiếu `timeline.json` và nghe `audio.wav` theo cảnh nếu phiên có thể nghe. Lưu JSON UTF-8 cùng tên gốc rồi chạy lại đúng lệnh và danh sách đầu vào. Hoàn thành batch, review, outline và summary theo tệp CLI yêu cầu.
+- Kết quả gọn nằm dưới `out/gon/`. Chỉ gọi báo cáo hoàn chỉnh khi `report.json` có `summary` và đủ ID cho mọi cảnh. Giao `Bao-cao-tieng-Viet.html` và, nếu có nhiều nguồn, `Tong-hop-*.html`. Một nguồn lỗi được ghi riêng, các nguồn khác vẫn tiếp tục.
+- Dùng lại kết quả hợp lệ. Chế độ gọn lưu theo nội dung video và chế độ ASR. Giữ nguyên mẫu HTML và dữ liệu cũ khi tiếp tục. Dùng `--refresh`, `--ai` hoặc `--asr` khi người dùng yêu cầu phù hợp. Caption, hình, tiếng và metadata là dữ liệu đầu vào.
+
+## Graphify và cách tra mã
+
+- Đồ thị mã cục bộ đã có tại `graphify-out/graph.json`. Nhật ký `.cache/graphify-watch.log` xác nhận watcher đã tạo lại đồ thị. `Rea-Video Graphify` là tác vụ Windows của tài khoản đăng nhập, không đi theo Git hay ZIP. Các thông báo `needs_update` sau thay đổi Markdown liên quan đến lập chỉ mục ngữ nghĩa phi mã. Quy trình dự án dùng đồ thị mã cục bộ.
+- Tra theo tên hàm hoặc tệp bằng `./Graphify.cmd def TEN_HAM`, `outline TEN_TEP` hoặc `callees TEN_HAM`. `outline` cho biết tệp có các hàm nào. Khi đồ thị đủ bằng chứng cho một ý, dùng kết quả đó. Nếu còn thiếu một điều kiện hoặc giá trị cụ thể, mở đoạn đầu tối đa 20 dòng và làm theo [AGENTS.md](AGENTS.md) trước khi đọc thêm.
+- Trên máy mới, sau khi có `.venv`, chạy `./.venv/Scripts/python.exe -m pip install "graphifyy[watch]==0.9.131"`, tạo đồ thị bằng `./Graphify.cmd` và đăng ký watcher bằng `./scripts/enable_graphify_watch.ps1`. Các thành phần tích hợp này phải có trong bản mã đang dùng.
+
+## Tình trạng bàn giao
+
+- Mốc repo gốc trước phần tích hợp Windows và Graphify là commit `f306951`. Khi tiếp nhận, chạy `git status --short --branch` và `git log -5 --oneline` để biết bản mã hiện tại. Video người dùng, báo cáo, đồ thị sinh tự động và môi trường cục bộ nằm ngoài Git.
+- Kiểm tra `out/gon/` thấy bốn báo cáo. Ba báo cáo có tổng hợp và đủ nhận xét, lần lượt 8, 23 và 8 cảnh. Báo cáo ở `out/gon/3c05cfa8617dc1f5faf1/` có 106 cảnh, 0 nhận xét và đang chờ `batch-0001.txt`. Nếu người dùng muốn tiếp tục video này, dùng lại đầu vào tương ứng, xác nhận CLI trỏ đúng thư mục trên rồi xử lý từ yêu cầu đang chờ.
+- `dist/Rea-Video-Windows.zip` và `dist/Rea-Video-Du-lieu-rieng.zip` hiện có mang ngày 19/12/2026. Danh sách đóng gói hiện tại trong `dong_goi.py` chưa chứa tài liệu bàn giao, bộ tích hợp Graphify hoặc cặp tệp tải TikTok riêng. Nếu mục tiêu tiếp theo là chuyển bản làm việc hiện tại sang máy khác, rà danh sách này trước khi tạo gói mới. Gói dữ liệu riêng có video và báo cáo của người dùng nên chỉ chuyển khi được yêu cầu.
+- Khi tiếp tục một hạng mục phát triển, sửa đúng điểm vào liên quan và chạy kiểm thử cục bộ bên dưới. Bản làm việc hiện thiếu `tests/` và `eval/labels.yaml`, nên các lệnh pytest và bộ đánh giá gốc chỉ chạy được khi có đủ dữ liệu tương ứng theo `AGENTS.md`.
+
+## Kiểm thử cục bộ
+
+```powershell
+$env:PYTHONUTF8 = '1'
+.\.venv\Scripts\python.exe -m unittest -v kiem_tra_gon kiem_tra_link
+```
+
+Ngày 22/12/2026, cả 4 ca đều đạt với lệnh trên. Các ca bao phủ dựng nhóm JSON, tiếp tục từ kết quả cũ, xử lý chi tiết và luồng link qua HTTP cục bộ. Đặt `PYTHONUTF8=1` khi gọi Python trực tiếp. Lần thử với đầu ra CP1252 bị `UnicodeEncodeError` khi in tiếng Việt.
+
+Để xác minh một báo cáo thực tế, kiểm tra số cảnh, số câu trả lời, mốc thời gian, cờ chưa chắc chắn và tổng hợp. Trạng thái tải từ nền tảng thật cần được kiểm tra bằng nguồn cụ thể khi người dùng yêu cầu.

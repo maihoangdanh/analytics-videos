@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phân tích từng cảnh</title>
+<style>
+*{box-sizing:border-box}body{background:#faf8f3;color:#173440;font:16px/1.6 system-ui;margin:auto;max-width:1120px;padding:36px 20px}header,article{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}header{grid-template-columns:1.6fr 1fr}h1,h2{line-height:1.13;letter-spacing:-.03em}h1{font-size:clamp(34px,5vw,62px)}h2{font-size:28px}small,b,figcaption{color:#963045}small{font-weight:bold;letter-spacing:.04em}p{margin:10px 0;white-space:pre-line}video{display:block;background:#152a33;width:100%;max-height:56vh;border-radius:14px}nav,.photos{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}a,button{color:white;background:#183e48;padding:9px 14px;text-decoration:none;border:0;font:inherit;cursor:pointer;border-radius:6px}a:hover,button:hover{background:#963045}article{padding:36px 0;border-top:1px solid #bbcacb;break-inside:avoid}figure{margin:0;flex:1 0 29%;max-width:49%}img{width:100%;display:block;border-radius:5px}figcaption{text-align:center;font:13px monospace;padding:8px 0}dialog{width:min(540px,94vw);border:none;border-radius:15px;background:#183e48}dialog::backdrop{background:#000b}dialog video{max-height:74vh}dialog button{width:100%}summary{cursor:pointer}footer{padding:16px 0;overflow-wrap:anywhere}article:target{border-top:3px solid #963045}
+@media(max-width:740px){header,article{display:block}video{margin-top:20px}}
+@media print{button,nav,video,dialog{display:none}header{display:block}body{font-size:10pt;background:white}}
+</style>
+<header><div><small id="stats"></small><h1></h1><p id="hook"></p><p id="story"></p><p id="status"></p></div>
+<video id="full" playsinline controls preload="metadata" src="__SOURCE__"></video></header>
+<nav aria-label="Chọn cảnh"></nav><main></main><section></section><footer></footer>
+<dialog><video id="part" playsinline controls></video><button>Đóng</button></dialog>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=s=>document.querySelector(s), data=JSON.parse($('#data').textContent)
+const {shots,summary,answers}=data, full=$('#full'), clip=$('#part'), box=$('dialog')
+const add=(root,tag,text='')=>{const el=document.createElement(tag);el.textContent=text;root.append(el);return el}
+const seconds=t=>t.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:3})+' s'
+let timer
+function play(s){
+ full.pause();if(!clip.src)clip.src=full.src
+ box.showModal();clip.currentTime=s.start;clip.play()
+ function check(){if(clip.currentTime>=s.end){clip.pause();return}timer=requestAnimationFrame(check)}
+ check()
+}
+$('dialog button').onclick=()=>box.close()
+box.onclose=()=>{clip.pause();cancelAnimationFrame(timer)}
+$('h1').textContent=summary?.title||data.source
+document.title=$('h1').textContent
+$('#stats').textContent='REA-VIDEO　/　'+shots.length+' CẢNH　/　'+seconds(shots.at(-1).end)+'　/　'+data.width+' × '+data.height
+$('#hook').textContent=summary?.hook||'Bản xem trước cục bộ'
+$('#story').textContent=summary?.story||'Đã tách cảnh và trích ảnh. Chưa đủ dữ liệu để tổng hợp.'
+$('#status').textContent=answers.length+'/'+shots.length+' cảnh có nhận xét · '+data.audio
+if(data.platform){
+ const m=data.platform
+ const stats=[m.channel||m.uploader,m.upload_date,m.origin]
+ for(const [key,label] of [['view_count','lượt xem'],['like_count','lượt thích'],['comment_count','bình luận'],['repost_count','lượt đăng lại']]){
+  if(typeof m[key]==='number')stats.push(m[key].toLocaleString('vi-VN')+' '+label)
+ }
+ add($('header div'),'small',stats.filter(Boolean).join(' · '))
+}
+shots.forEach((s,i)=>{
+ const a=answers[i], card=add($('main'),'article');card.id='c'+s.id
+ add($('nav'),'a',s.id).href='#'+card.id
+ const info=add(card,'div'), media=add(card,'div')
+ add(info,'small','CẢNH '+s.id+'　·　'+seconds(s.end-s.start)+'　'+(a?.role||''))
+ add(info,'h2',a?.title||seconds(s.start)+' – '+seconds(s.end))
+ if(a?.uncertain)add(info,'b','Chưa đủ bằng chứng, cần kiểm tra lại')
+ if(a){
+  add(info,'p',a.action)
+  for(const [k,label] of [['camera','Hình ảnh'],['sound','Âm thanh'],['editing','Cách dựng']]){
+   const p=add(info,'p');add(p,'b',label+'. ');p.append(a[k])
+  }
+ }else if(s.speech.length)add(info,'p',s.speech.join(' '))
+ const grid=add(media,'div');grid.className='photos'
+ s.images.forEach((src,n)=>{
+  const fig=add(grid,'figure'),img=add(fig,'img')
+  img.loading='lazy';img.src=src;img.alt='Cảnh '+s.id+' lúc '+seconds(s.times[n])
+  add(fig,'figcaption',seconds(s.times[n]))
+ })
+ add(media,'button','▶ Xem cảnh '+s.id+'　'+seconds(s.start)+' – '+seconds(s.end)).onclick=()=>play(s)
+})
+if(summary)for(const [k,label] of [['editing','Nhịp dựng'],['production','Cách sản xuất và bằng chứng'],['remake','Gợi ý dựng lại']]){
+ add($('section'),'h2',label);add($('section'),'p',summary[k])
+}
+$('footer').textContent='Nguồn · '+data.source+' · '+(data.embedded?'Video nhúng trong báo cáo':'Cần giữ tệp video gốc để phát')+' · '+data.note
+</script></html>

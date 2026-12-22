@@ -1,0 +1,18 @@
+# Keep generated output and local data out of the source graph.
+/.agents/
+/.claude/
+/.codex/
+/.cache/
+/.venv/
+/dist/
+/downloads/
+/eval/
+/graphify-out/
+/out/
+/portable-test/
+/Videos/
+/docs/cases/videos/
+.env
+.env.*
+*.mp4
+*.wav

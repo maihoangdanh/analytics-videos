@@ -1,6 +1,8 @@
 .cache/
 .DS_Store
 out/
+Videos/
+downloads/
 __pycache__/
 *.egg-info/
 build/
@@ -18,6 +20,10 @@ eval/*
 scripts/roundtrip_compare.py
 tests/
 CHANGELOG.md
-CLAUDE.md
+.venv-backup-*/
+portable-test/
+wheels311/
 IGNORE/
 .claude/settings.local.json
+/graphify-out/
+/Phan-tich-link.cmd.bak
