@@ -52,6 +52,7 @@ Clone nhánh `main` từ [maihoangdanh/analytics-videos](https://github.com/maih
 
 ## Tác vụ đã hoàn thành gần đây
 
+- **22/12/2026 — Rà soát hướng phân tích hàng loạt.** Đã đối chiếu luồng `--links` và xác nhận lệnh nhận danh sách nguồn, xử lý lỗi riêng và tạo `Tong-hop-*.html`. Hướng nâng cấp đang ở mức đề xuất, gồm lưu tiến độ theo lô, tiếp tục sau khi dừng, chạy lại mục lỗi và tổng hợp từ `report.json`. Tái sử dụng quy trình phân tích từng video. Chưa triển khai hàng đợi hay chạy song song.
 - **22/12/2026 — Kiểm tra chuyển máy.** Đã xác nhận nhánh `main` trên GitHub chứa bộ cài, video mẫu, cấu hình và lệnh thiết lập Graphify. Đã đối chiếu các thư mục bị Git bỏ qua và bổ sung cách mang theo báo cáo dang dở. Chưa chạy cài đặt trên một máy Windows khác.
 - **22/12/2026 — Quy ước bàn giao sau mỗi tác vụ.** Đã ghi trong [AGENTS.md](AGENTS.md) việc cập nhật tài liệu này, commit thay đổi liên quan và đẩy lên `main` của `maihoangdanh/analytics-videos`. Các phiên sau ghi kết quả kiểm tra và việc còn lại ngay tại đây.
 - **22/12/2026 — Hướng dẫn khởi động trên GitHub.** README có hướng dẫn cài Windows, chạy video mẫu, tra Graphify và đường dẫn tới tài liệu bàn giao. Đã kiểm tra các đường dẫn cục bộ, cờ CLI và lệnh tra Graphify, rồi xác nhận commit `e507e18` trên `main`.
