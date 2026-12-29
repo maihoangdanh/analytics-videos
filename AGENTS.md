@@ -21,6 +21,8 @@ Graphify tự cập nhật khi lưu mã qua tác vụ Windows `Rea-Video Graphif
 
 ## Báo cáo tiếng Việt trong dự án này
 
+Khi yêu cầu theo quy trình nghiên cứu điền thẳng Google Sheets (không dựng HTML, dọn dẹp video/audio/ảnh sau khi hoàn tất), đọc `skills/sheet-research/SKILL.md` và dùng `sheet_research.py` (`Sheet-Research.cmd`) với các lệnh `prepare`, `status`, `cleanup`. Chỉ chạy `cleanup --yes` sau khi đã xác minh dòng trên Google Sheets và được người dùng xác nhận dọn dữ liệu đang có.
+
 Khi người dùng gửi một hay nhiều ID TikTok dạng số để phân tích, truyền trực tiếp từng ID vào `.venv/Scripts/python.exe phan_tich_gon.py`. Dùng video có sẵn, tiếp tục quy trình phân tích gọn tiếng Việt bên dưới. Nếu thiếu file thì báo rõ ID bị thiếu.
 
 Với link TikTok đầy đủ, ưu tiên tệp có sẵn `downloads/video_ID.mp4` của Phan-tich-link-Tiktok.cmd, sau đó tìm theo mẫu `tác_giả_ID.mp4` hoặc `ID.mp4`. Chỉ phân tích sau khi kiểm tra hình và tiếng thành công. Nếu không đạt, nêu nguồn và lỗi cụ thể, bỏ qua nguồn đó.
