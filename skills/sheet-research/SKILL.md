@@ -5,8 +5,10 @@ description: Quy trình nghiên cứu video TikTok điền thẳng vào Google S
 
 # Sheet-Research — Nghiên cứu Video → Google Sheets
 
-Quy trình gọn cho từng ID hoặc danh sách ID video trên Google Sheets:
-**Đọc Sheet → Tải/tìm video → Phân tách (không HTML) → Xem ảnh & nghe tiếng → Ghi & xác minh Sheet → Dọn sạch media tạm.**
+Quy trình xử lý **tuần tự từng clip một** theo đúng thứ tự danh sách trên Google Sheets (từ dòng đầu đến dòng cuối chưa có kết quả; không tải hoặc mở song song nhiều clip):
+**Đọc Sheet → Lấy 1 ID trống tiếp theo → Tải/tìm video → Phân tách (không HTML) → Xem ảnh & nghe tiếng → Ghi & xác minh Sheet → Dọn sạch media của clip đó → Sang clip kế tiếp.**
+
+Nếu một clip bị lỗi (xoá, riêng tư, lỗi tải/media), ghi chú lỗi để báo lại cuối lượt rồi chuyển sang clip tiếp theo trong danh sách.
 
 ## 1. Đọc cấu trúc bảng tính đích
 
