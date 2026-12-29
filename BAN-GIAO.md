@@ -1,6 +1,6 @@
 # Bàn giao Rea-Video trên Windows
 
-Cập nhật ngày 23/12/2026. Tài liệu này mô tả bản làm việc tại thời điểm bàn giao. Dùng các đường dẫn tính từ gốc dự án.
+Cập nhật ngày 29/12/2026. Tài liệu này mô tả bản làm việc tại thời điểm bàn giao. Dùng các đường dẫn tính từ gốc dự án.
 
 ## Đọc trước khi tiếp tục
 
@@ -52,6 +52,7 @@ Clone nhánh `main` từ [maihoangdanh/analytics-videos](https://github.com/maih
 
 ## Tác vụ đã hoàn thành gần đây
 
+- **29/12/2026 — Rà mẫu Google Sheets đã sửa.** Đã xác định cột A là công thức STT, B là nguồn, C–N là kết quả. Cột E và I chọn một giá trị có sẵn, F chọn tối đa hai nhóm phụ, L ghi mốc xuất hiện sản phẩm lần đầu bằng số giây. Hai tệp nguồn có sẵn và đều qua kiểm tra hình, tiếng. Đã chốt phương án đọc rồi ghi theo từng dòng. Đây là bước rà mẫu, chưa điền kết quả.
 - **23/12/2026 — Mẫu Google Sheets cho phân tích hàng loạt.** Đã tạo tab `Danh sách video` và kiểm tra sáu tiêu đề cùng hàng nhập trống trên Google Sheets. Chờ người dùng chỉnh mẫu và thêm link. Khi tiếp nhận, đọc lại tiêu đề thực tế, xử lý từng link theo dòng và điền vào các cột người dùng chỉ định. Nếu một dòng yêu cầu phân tích kỹ, xuất thêm báo cáo theo cảnh theo `ANALYSIS-STANDARD.md`. Link của Sheet được giao riêng trong cuộc trò chuyện.
 - **22/12/2026 — Rà soát hướng phân tích hàng loạt.** Đã đối chiếu luồng `--links` và xác nhận lệnh nhận danh sách nguồn, xử lý lỗi riêng và tạo `Tong-hop-*.html`. Hướng nâng cấp đang ở mức đề xuất, gồm lưu tiến độ theo lô, tiếp tục sau khi dừng, chạy lại mục lỗi và tổng hợp từ `report.json`. Tái sử dụng quy trình phân tích từng video. Chưa triển khai hàng đợi hay chạy song song.
 - **22/12/2026 — Kiểm tra chuyển máy.** Đã xác nhận nhánh `main` trên GitHub chứa bộ cài, video mẫu, cấu hình và lệnh thiết lập Graphify. Đã đối chiếu các thư mục bị Git bỏ qua và bổ sung cách mang theo báo cáo dang dở. Chưa chạy cài đặt trên một máy Windows khác.
